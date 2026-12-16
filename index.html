@@ -357,7 +357,6 @@ footer .copy{color:var(--dim);font-size:.85rem}
         </select>
       </div>
 
-      <!-- صندوق Whish يظهر تلقائياً -->
       <div id="whishBox" style="display:none; padding:16px; margin-bottom:20px; background:rgba(32,227,210,.08); border:1.5px solid var(--turq); border-radius:14px; text-align:center;">
         <div style="font-size:.9rem; color:var(--dim); margin-bottom:6px;">📱 حوّل المبلغ على Whish Money:</div>
         <div style="font-size:1.6rem; font-weight:900; color:var(--turq); letter-spacing:1px;" dir="ltr">+961 81 439 656</div>
@@ -393,12 +392,25 @@ footer .copy{color:var(--dim);font-size:.85rem}
 <a href="https://wa.me/96181439656" target="_blank" class="float-wa" title="تواصل عبر واتساب">💬</a>
 
 <script type="module">
-import { firebaseConfig, CONTACT } from './firebase-config.js';
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, doc, onSnapshot, collection, runTransaction,
   serverTimestamp, getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD0_AiKiHLXc7Cxlp9N1tvG6WbnsaSZdww",
+  authDomain: "fayrouza-scarves.firebaseapp.com",
+  projectId: "fayrouza-scarves",
+  storageBucket: "fayrouza-scarves.firebasestorage.app",
+  messagingSenderId: "326729856862",
+  appId: "1:326729856862:web:0c40b418de68329ff2c1cf"
+};
+
+const CONTACT = {
+  phone: "+96181439656",
+  whatsapp: "96181439656"
+};
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
@@ -425,25 +437,7 @@ function animateCount(el, target){
   lastCount = target;
 }
 
-/* العداد: يحسب كل التسجيلات (pending + confirmed) مباشرة من entries */
-async function updateCounter(){
-  try {
-    const snap = await getDocs(collection(db, 'entries'));
-    const count = snap.size;
-    let max = 200;
-    try {
-      const settingsSnap = await getDocs(collection(db, 'settings'));
-      // قراءة maxSlots من settings/global
-    } catch(e){}
-    maxNum.textContent = max;
-    animateCount(countNum, count);
-    progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
-  } catch(e){
-    console.warn('counter error:', e);
-  }
-}
-
-/* استماع مباشر لـ entries: أي تسجيل جديد يزيد العداد فوراً */
+/* استماع مباشر لـ entries — العداد يزيد فوراً */
 onSnapshot(collection(db, 'entries'), (snap) => {
   const count = snap.size;
   const max = 200;
@@ -452,17 +446,14 @@ onSnapshot(collection(db, 'entries'), (snap) => {
   progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
 }, (err) => console.warn('entries snapshot:', err));
 
-/* استماع settings/global للفائز (winner) */
+/* استماع settings/global للفائز */
 onSnapshot(settingsRef, (snap) => {
   const data = snap.exists() ? snap.data() : {};
-  if (data.maxSlots) {
-    maxNum.textContent = data.maxSlots;
-  }
+  if (data.maxSlots) maxNum.textContent = data.maxSlots;
   if (data.drawCompleted && data.winnerName) {
-    const banner = document.getElementById('winnerBanner');
     document.getElementById('winnerName').textContent = data.winnerName;
     document.getElementById('winnerPrize').textContent = data.winnerPrize || '';
-    banner.classList.add('show');
+    document.getElementById('winnerBanner').classList.add('show');
   }
 }, (err) => console.warn('settings snapshot:', err));
 
@@ -475,7 +466,6 @@ radioGroup.addEventListener('click', (e) => {
   opt.querySelector('input').checked = true;
 });
 
-// إظهار رقم Whish عند الاختيار
 const paymentSelect = document.getElementById('paymentMethod');
 const whishBox = document.getElementById('whishBox');
 paymentSelect.addEventListener('change', () => {
@@ -485,9 +475,7 @@ paymentSelect.addEventListener('change', () => {
 const receiptInput = document.getElementById('receipt');
 const fileLabel = document.getElementById('fileLabel');
 receiptInput.addEventListener('change', () => {
-  if (receiptInput.files[0]) {
-    fileLabel.textContent = '✅ ' + receiptInput.files[0].name;
-  }
+  if (receiptInput.files[0]) fileLabel.textContent = '✅ ' + receiptInput.files[0].name;
 });
 
 function fileToCompressedBase64(file, maxSize = 600, quality = 0.7){
@@ -505,8 +493,7 @@ function fileToCompressedBase64(file, maxSize = 600, quality = 0.7){
         const canvas = document.createElement('canvas');
         canvas.width = width;
         canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, width, height);
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL('image/jpeg', quality));
       };
       img.src = reader.result;
