@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fayrouza Scarves — سحب 200 اسم</title>
-<meta name="description" content="سحب مميز ومحدود على 200 اسم — Fayrouza Scarves. اربح كاميرا Canon EOS 2000D أو قسيمة $100.">
+<meta name="description" content="سحب مميز ومحدود على 200 اسم — Fayrouza Scarves. اربح كاميرا Canon EOS 2000D و قسيمة $100.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -250,7 +250,7 @@ footer .copy{color:var(--dim);font-size:.85rem}
 <section class="hero">
   <div class="badge"><span class="dot"></span> سحب محدود — 200 اسم فقط</div>
   <h1>اربح جوائز فخمة<br>مع Fayrouza Scarves</h1>
-  <p class="sub">فرصة ذهبية تربح كاميرا Canon EOS 2000D أو قسيمة شرائية بقيمة $100 — سحب شفاف مباشر عند اكتمال العدد.</p>
+  <p class="sub">فرصة ذهبية تربح كاميرا Canon EOS 2000D و قسيمة شرائية بقيمة $100 — سحب شفاف مباشر عند اكتمال العدد.</p>
   <div class="hero-cta">
     <a href="#register" class="btn btn-primary">🎟️ سجّل اسمك الآن</a>
     <a href="https://wa.me/96181439656" target="_blank" class="btn btn-ghost">📞 تواصل معنا</a>
@@ -356,6 +356,14 @@ footer .copy{color:var(--dim);font-size:.85rem}
           <option value="omt">OMT</option>
         </select>
       </div>
+
+      <!-- صندوق Whish يظهر تلقائياً -->
+      <div id="whishBox" style="display:none; padding:16px; margin-bottom:20px; background:rgba(32,227,210,.08); border:1.5px solid var(--turq); border-radius:14px; text-align:center;">
+        <div style="font-size:.9rem; color:var(--dim); margin-bottom:6px;">📱 حوّل المبلغ على Whish Money:</div>
+        <div style="font-size:1.6rem; font-weight:900; color:var(--turq); letter-spacing:1px;" dir="ltr">+961 81 439 656</div>
+        <div style="font-size:.85rem; color:var(--dim); margin-top:8px;">بعد التحويل، اضغط "سجّل" وابعث صورة الإيصال عبر واتساب</div>
+      </div>
+
       <div class="field">
         <label>صورة الإيصال (اختياري)</label>
         <label class="file-input" id="fileLabel">
@@ -440,6 +448,13 @@ radioGroup.addEventListener('click', (e) => {
   radioGroup.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
   opt.classList.add('selected');
   opt.querySelector('input').checked = true;
+});
+
+// إظهار رقم Whish عند الاختيار
+const paymentSelect = document.getElementById('paymentMethod');
+const whishBox = document.getElementById('whishBox');
+paymentSelect.addEventListener('change', () => {
+  whishBox.style.display = paymentSelect.value === 'whish' ? 'block' : 'none';
 });
 
 const receiptInput = document.getElementById('receipt');
@@ -538,6 +553,7 @@ form.addEventListener('submit', async (e) => {
     form.reset();
     radioGroup.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
     fileLabel.textContent = '📎 اضغط لرفع صورة الإيصال';
+    whishBox.style.display = 'none';
     showMsg('✅ تم تسجيل اسمك بنجاح! رح نتواصل معك عبر واتساب لتأكيد الدفع.', 'success');
     fireConfetti();
 
