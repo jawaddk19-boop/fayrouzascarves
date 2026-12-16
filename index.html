@@ -425,10 +425,27 @@ function animateCount(el, target){
   lastCount = target;
 }
 
-onSnapshot(settingsRef, (snap) => {
+import { query as _q, where as _w, getDocs as _gd } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// ... (باقي الكود كما هو)
+
+onSnapshot(settingsRef, async (snap) => {
   const data = snap.exists() ? snap.data() : {};
   const max = data.maxSlots || 200;
-  const count = data.confirmedCount || 0;
+  let count = data.confirmedCount || 0;
+
+  // إذا confirmedCount = 0، نحسب من entries (كلها)
+  if (count === 0) {
+    try {
+      const entriesSnap = await _gd(collection(db, 'entries'));
+      count = entriesSnap.size;
+    } catch(e){ console.warn(e); }
+  }
+
+  maxNum.textContent = max;
+  animateCount(countNum, count);
+  progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
+  ...
   maxNum.textContent = max;
   animateCount(countNum, count);
   progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
