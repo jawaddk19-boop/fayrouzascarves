@@ -263,16 +263,10 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
 
 document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    loginScreen.style.display = 'none';
-    dashboard.classList.add('active');
-    initDashboard();
-  } else {
-    loginScreen.style.display = 'flex';
-    dashboard.classList.remove('active');
-  }
-});
+// إلغاء قفل الإدارة مؤقتاً — تفتح مباشرة
+loginScreen.style.display = 'none';
+dashboard.classList.add('active');
+initDashboard();
 
 let allEntries = [];
 let currentFilter = 'all';
