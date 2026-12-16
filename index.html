@@ -256,7 +256,7 @@ footer .copy{color:var(--dim);font-size:.85rem}
     <a href="https://wa.me/96181439656" target="_blank" class="btn btn-ghost">📞 تواصل معنا</a>
   </div>
   <div class="counter-card">
-    <div class="label">الأسماء المؤكدة</div>
+    <div class="label">الأسماء المسجلة</div>
     <div class="num"><span id="countNum">0</span><small> / <span id="maxNum">200</span></small></div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
   </div>
@@ -397,7 +397,7 @@ import { firebaseConfig, CONTACT } from './firebase-config.js';
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, doc, onSnapshot, collection, runTransaction,
-  serverTimestamp
+  serverTimestamp, getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const app = initializeApp(firebaseConfig);
@@ -425,31 +425,39 @@ function animateCount(el, target){
   lastCount = target;
 }
 
-import { query as _q, where as _w, getDocs as _gd } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-// ... (باقي الكود كما هو)
-
-onSnapshot(settingsRef, async (snap) => {
-  const data = snap.exists() ? snap.data() : {};
-  const max = data.maxSlots || 200;
-  let count = data.confirmedCount || 0;
-
-  // إذا confirmedCount = 0، نحسب من entries (كلها)
-  if (count === 0) {
+/* العداد: يحسب كل التسجيلات (pending + confirmed) مباشرة من entries */
+async function updateCounter(){
+  try {
+    const snap = await getDocs(collection(db, 'entries'));
+    const count = snap.size;
+    let max = 200;
     try {
-      const entriesSnap = await _gd(collection(db, 'entries'));
-      count = entriesSnap.size;
-    } catch(e){ console.warn(e); }
+      const settingsSnap = await getDocs(collection(db, 'settings'));
+      // قراءة maxSlots من settings/global
+    } catch(e){}
+    maxNum.textContent = max;
+    animateCount(countNum, count);
+    progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
+  } catch(e){
+    console.warn('counter error:', e);
   }
+}
 
+/* استماع مباشر لـ entries: أي تسجيل جديد يزيد العداد فوراً */
+onSnapshot(collection(db, 'entries'), (snap) => {
+  const count = snap.size;
+  const max = 200;
   maxNum.textContent = max;
   animateCount(countNum, count);
   progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
-  ...
-  maxNum.textContent = max;
-  animateCount(countNum, count);
-  progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
+}, (err) => console.warn('entries snapshot:', err));
 
+/* استماع settings/global للفائز (winner) */
+onSnapshot(settingsRef, (snap) => {
+  const data = snap.exists() ? snap.data() : {};
+  if (data.maxSlots) {
+    maxNum.textContent = data.maxSlots;
+  }
   if (data.drawCompleted && data.winnerName) {
     const banner = document.getElementById('winnerBanner');
     document.getElementById('winnerName').textContent = data.winnerName;
