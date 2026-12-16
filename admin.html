@@ -188,7 +188,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, collection, doc, onSnapshot, updateDoc,
-  serverTimestamp, runTransaction, query, orderBy
+  serverTimestamp, runTransaction, query, orderBy, deleteDoc
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -219,7 +219,10 @@ function initDashboard(){
     renderTable();
     updateStats();
     updateDrawPanel();
-  }, (err) => console.error('entries:', err));
+  }, (err) => {
+    console.error('entries:', err);
+    alert('خطأ في قراءة البيانات: ' + err.message);
+  });
 
   unsubSettings = onSnapshot(doc(db, 'settings', 'global'), (snap) => {
     settingsData = snap.exists() ? snap.data() : { maxSlots: 200, confirmedCount: 0 };
@@ -305,12 +308,9 @@ function renderTable(){
       <td>
         <div class="row-actions">
           ${e.receiptBase64 ? `<button class="btn btn-ghost" data-action="viewReceipt" data-id="${e.id}">📎 إيصال</button>` : ''}
-          ${e.status === 'pending' ? `
-            <button class="btn btn-gold" data-action="confirm" data-id="${e.id}">✅ تأكيد</button>
-            <button class="btn btn-danger" data-action="reject" data-id="${e.id}">❌ رفض</button>
-          ` : ''}
-          ${e.status === 'confirmed' ? `<span style="color:var(--success);font-size:.8rem">✓ مؤكد</span>` : ''}
-          ${e.status === 'rejected' ? `<span style="color:var(--danger);font-size:.8rem">✗ مرفوض</span>` : ''}
+          ${e.status !== 'confirmed' ? `<button class="btn btn-gold" data-action="confirm" data-id="${e.id}">✅ تأكيد</button>` : ''}
+          ${e.status !== 'rejected' ? `<button class="btn btn-danger" data-action="reject" data-id="${e.id}">❌ رفض</button>` : ''}
+          <button class="btn btn-ghost" data-action="delete" data-id="${e.id}" title="حذف نهائي">🗑️</button>
         </div>
       </td>
     </tr>`;
@@ -333,6 +333,7 @@ document.getElementById('entriesBody').addEventListener('click', async (e) => {
   if (action === 'confirm') await confirmEntry(id);
   if (action === 'reject') await rejectEntry(id);
   if (action === 'viewReceipt') viewReceipt(id);
+  if (action === 'delete') await deleteEntry(id);
 });
 
 function viewReceipt(id){
@@ -357,31 +358,21 @@ document.querySelectorAll('.filter').forEach(btn => {
   });
 });
 
+/* ✅ تأكيد بدون قيود — يشتغل دايماً حتى لو الحالة مش pending */
 async function confirmEntry(id){
   try {
     const entryRef = doc(db, 'entries', id);
-    const settingsRef = doc(db, 'settings', 'global');
-    await runTransaction(db, async (tx) => {
-      const entrySnap = await tx.get(entryRef);
-      if (!entrySnap.exists() || entrySnap.data().status !== 'pending')
-        throw new Error('invalid');
-      const settingsSnap = await tx.get(settingsRef);
-      const current = settingsSnap.exists() ? (settingsSnap.data().confirmedCount || 0) : 0;
-      const max = settingsSnap.exists() ? (settingsSnap.data().maxSlots || 200) : 200;
-      if (current >= max) throw new Error('full');
-      tx.update(entryRef, { status: 'confirmed', confirmedAt: serverTimestamp() });
-      if (settingsSnap.exists()) {
-        tx.update(settingsRef, { confirmedCount: current + 1 });
-      } else {
-        tx.set(settingsRef, { maxSlots: 200, confirmedCount: current + 1, drawCompleted: false });
-      }
+    await updateDoc(entryRef, {
+      status: 'confirmed',
+      confirmedAt: serverTimestamp()
     });
+    // ما نحتاج نحدّث confirmedCount — العداد بالموقع يحسب من entries مباشرة
   } catch (err) {
-    if (err.message === 'full') alert('⚠️ اكتمل العدد الأقصى (200)');
-    else alert('❌ خطأ في التأكيد: ' + err.message);
+    alert('❌ خطأ في التأكيد: ' + err.message);
   }
 }
 
+/* ❌ رفض بدون قيود */
 async function rejectEntry(id){
   if (!confirm('هل أنت متأكد من رفض هذا التسجيل؟')) return;
   try {
@@ -390,7 +381,21 @@ async function rejectEntry(id){
       adminNote: 'rejected by admin'
     });
   } catch (err) {
-    alert('❌ خطأ: ' + err.message);
+    alert('❌ خطأ في الرفض: ' + err.message);
+  }
+}
+
+/* 🗑️ حذف نهائي — يحذف الـ document + رقم الواتساب من phoneIndex */
+async function deleteEntry(id){
+  if (!confirm('⚠️ حذف نهائي؟ رح ينحذف الاسم والرقم من قاعدة البيانات.')) return;
+  try {
+    const entry = allEntries.find(e => e.id === id);
+    await deleteDoc(doc(db, 'entries', id));
+    if (entry && entry.whatsapp) {
+      try { await deleteDoc(doc(db, 'phoneIndex', entry.whatsapp)); } catch(e){}
+    }
+  } catch (err) {
+    alert('❌ خطأ في الحذف: ' + err.message);
   }
 }
 
