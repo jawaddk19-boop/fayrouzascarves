@@ -7,7 +7,7 @@ export const firebaseConfig = {
   appId: "1:326729856862:web:0c40b418de68329ff2c1cf"
 };
 
-export const ADMIN_EMAIL = "admin@fayrouza.com";
+export const ADMIN_EMAIL = "jawaddk19@gmail.com";
 
 export const CONTACT = {
   phone: "+96181439656",
