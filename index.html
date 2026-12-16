@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fayrouza Scarves — سحب 200 اسم</title>
+<meta name="description" content="سحب مميز ومحدود على 200 اسم — Fayrouza Scarves. اربح كاميرا Canon EOS 2000D أو قسيمة $100.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4AF37; --gold-light:#F4D03F; --gold-dark:#B8860B;
+  --gold-grad:linear-gradient(135deg,#F4D03F 0%,#D4AF37 45%,#B8860B 100%);
+  --turq:#20E3D2; --turq-dark:#0E9E93;
+  --turq-grad:linear-gradient(135deg,#20E3D2 0%,#0E9E93 100%);
+  --bg:#071318; --bg2:#0a1a22; --bg3:#0f2630;
+  --text:#F8F5EE; --dim:#B8C5CC;
+  --glass:rgba(255,255,255,.05);
+  --border:rgba(212,175,55,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;min-height:100vh;line-height:1.7}
+body::before{content:'';position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(circle at 15% 20%,rgba(32,227,210,.12),transparent 45%),
+             radial-gradient(circle at 85% 80%,rgba(212,175,55,.12),transparent 45%),
+             radial-gradient(circle at 50% 50%,rgba(15,38,48,.5),transparent 70%),#071318;
+  animation:bgShift 18s ease-in-out infinite}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(212,175,55,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(212,175,55,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+@keyframes bgShift{0%,100%{filter:hue-rotate(0deg) brightness(1)}50%{filter:hue-rotate(15deg) brightness(1.08)}}
+
+.orb{position:fixed;border-radius:50%;filter:blur(80px);opacity:.35;z-index:-1;pointer-events:none}
+.orb-1{width:400px;height:400px;background:var(--gold);top:-100px;left:-100px;animation:float 14s ease-in-out infinite}
+.orb-2{width:350px;height:350px;background:var(--turq);bottom:-100px;right:-80px;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,40px)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 40px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(7,19,24,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;letter-spacing:.5px}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--dim);text-decoration:none;font-weight:500;font-size:.95rem;transition:.3s;position:relative}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold-grad);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+@media(max-width:768px){nav{padding:14px 20px}.nav-links a:not(.nav-cta){display:none}}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;padding:120px 20px 60px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;
+  background:var(--glass);border:1px solid var(--border);border-radius:50px;
+  font-size:.85rem;font-weight:500;color:var(--gold-light);margin-bottom:24px;
+  animation:fadeInUp .8s ease both}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--turq);
+  box-shadow:0 0 12px var(--turq);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.3)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,4.5rem);
+  font-weight:900;line-height:1.1;margin-bottom:20px;
+  background:linear-gradient(135deg,#F4D03F 0%,#D4AF37 30%,#20E3D2 70%,#F4D03F 100%);
+  background-size:300% 300%;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;animation:shimmer 5s ease infinite;animation-delay:.2s}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero p.sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--dim);max-width:640px;
+  margin-bottom:36px;animation:fadeInUp .8s ease .2s both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;animation:fadeInUp .8s ease .4s both}
+.btn{padding:16px 36px;border-radius:50px;font-family:inherit;font-weight:700;
+  font-size:1rem;cursor:pointer;border:none;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;transition:.35s;position:relative;overflow:hidden}
+.btn-primary{background:var(--gold-grad);color:#071318;box-shadow:0 8px 30px rgba(212,175,55,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(212,175,55,.55)}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .6s}
+.btn-primary:hover::before{left:100%}
+.btn-ghost{background:var(--glass);color:var(--text);border:1px solid var(--border);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(32,227,210,.1);border-color:var(--turq);color:var(--turq);transform:translateY(-3px)}
+
+.counter-card{margin-top:48px;padding:24px 40px;background:var(--glass);
+  border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);animation:fadeInUp .8s ease .6s both;
+  box-shadow:0 0 60px rgba(32,227,210,.1),inset 0 0 30px rgba(212,175,55,.05)}
+.counter-card .label{font-size:.9rem;color:var(--dim);margin-bottom:8px}
+.counter-card .num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;
+  background:var(--turq-grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;line-height:1}
+.counter-card .num small{font-size:1.2rem;color:var(--dim);-webkit-text-fill-color:var(--dim)}
+.progress-bar{margin-top:14px;height:6px;background:rgba(255,255,255,.08);
+  border-radius:50px;overflow:hidden;width:240px;margin-left:auto;margin-right:auto}
+.progress-fill{height:100%;background:var(--gold-grad);border-radius:50px;
+  transition:width .8s cubic-bezier(.4,0,.2,1);box-shadow:0 0 20px var(--gold)}
+
+section{padding:80px 20px;max-width:1200px;margin:0 auto}
+.section-title{text-align:center;font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin-bottom:16px;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent}
+.section-sub{text-align:center;color:var(--dim);margin-bottom:56px;
+  font-size:1.05rem;max-width:600px;margin-left:auto;margin-right:auto}
+
+.prizes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;max-width:900px;margin:0 auto}
+.prize-card{padding:40px 32px;background:var(--glass);border:1px solid var(--border);
+  border-radius:24px;text-align:center;position:relative;overflow:hidden;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:.4s;
+  animation:fadeInUp .8s ease both}
+.prize-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 60px rgba(212,175,55,.2)}
+.prize-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--gold-grad);opacity:0;transition:.4s}
+.prize-card:hover::before{opacity:1}
+.prize-icon{font-size:4rem;margin-bottom:16px;display:block;filter:drop-shadow(0 0 20px var(--gold))}
+.prize-card h3{font-size:1.4rem;font-weight:700;margin-bottom:8px;color:var(--gold-light)}
+.prize-card p{color:var(--dim);font-size:.95rem}
+.prize-rank{position:absolute;top:16px;left:16px;width:40px;height:40px;
+  background:var(--gold-grad);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:900;color:#071318;
+  font-family:'Playfair Display',serif;font-size:1.2rem}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.step{padding:32px 28px;background:var(--glass);border:1px solid var(--border);
+  border-radius:20px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  transition:.4s;animation:fadeInUp .8s ease both}
+.step:hover{transform:translateY(-6px);border-color:var(--turq);box-shadow:0 16px 50px rgba(32,227,210,.15)}
+.step-num{display:inline-flex;width:44px;height:44px;border-radius:12px;
+  background:var(--turq-grad);color:#071318;font-weight:900;
+  align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:14px}
+.step h4{font-size:1.15rem;margin-bottom:8px;color:var(--text)}
+.step p{color:var(--dim);font-size:.95rem}
+.step .price{display:inline-block;margin-top:10px;padding:6px 14px;
+  background:rgba(212,175,55,.15);border:1px solid var(--gold);
+  border-radius:50px;color:var(--gold-light);font-weight:700;font-size:.9rem}
+
+.form-section{padding:80px 20px}
+.form-wrap{max-width:640px;margin:0 auto;padding:48px 40px;background:var(--glass);
+  border:1px solid var(--border);border-radius:28px;backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);box-shadow:0 30px 80px rgba(0,0,0,.4);
+  animation:fadeInUp .8s ease both}
+.form-wrap h2{text-align:center;margin-bottom:8px;font-family:'Playfair Display',serif;
+  font-size:1.8rem;background:var(--gold-grad);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent}
+.form-wrap .hint{text-align:center;color:var(--dim);margin-bottom:32px;font-size:.9rem}
+.field{margin-bottom:20px}
+.field label{display:block;margin-bottom:8px;color:var(--dim);font-size:.9rem;font-weight:500}
+.field label .req{color:var(--gold)}
+.field input,.field select,.field textarea{width:100%;padding:14px 18px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:14px;color:var(--text);font-family:inherit;font-size:1rem;transition:.3s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;
+  border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.15);
+  background:rgba(255,255,255,.06)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(184,197,204,.5)}
+.field select option{background:var(--bg2);color:var(--text)}
+
+.radio-group{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radio-opt{position:relative;padding:16px;border:1.5px solid var(--border);
+  border-radius:14px;cursor:pointer;transition:.3s;text-align:center}
+.radio-opt:hover{border-color:var(--turq);background:rgba(32,227,210,.05)}
+.radio-opt input{position:absolute;opacity:0}
+.radio-opt .title{font-weight:700;color:var(--text);font-size:.95rem}
+.radio-opt .desc{font-size:.8rem;color:var(--dim);margin-top:4px}
+.radio-opt.selected{border-color:var(--gold);background:rgba(212,175,55,.1);
+  box-shadow:0 0 20px rgba(212,175,55,.2)}
+.radio-opt.selected .title{color:var(--gold-light)}
+
+.file-input{padding:14px;border:1.5px dashed var(--border);border-radius:14px;
+  cursor:pointer;transition:.3s;text-align:center;color:var(--dim);display:block}
+.file-input:hover{border-color:var(--turq);color:var(--turq)}
+.file-input input{display:none}
+
+.submit-btn{width:100%;padding:18px;border:none;border-radius:16px;
+  background:var(--gold-grad);color:#071318;font-family:inherit;font-weight:900;
+  font-size:1.05rem;cursor:pointer;transition:.35s;
+  box-shadow:0 10px 30px rgba(212,175,55,.4);position:relative;
+  overflow:hidden;margin-top:8px}
+.submit-btn:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 16px 45px rgba(212,175,55,.6)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed}
+.submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .6s}
+.submit-btn:hover:not(:disabled)::before{left:100%}
+
+.msg{padding:14px 18px;border-radius:12px;margin-bottom:18px;font-size:.95rem;
+  display:none;animation:fadeInUp .4s ease both}
+.msg.error{background:rgba(220,53,69,.15);border:1px solid rgba(220,53,69,.5);color:#ff8a95;display:block}
+.msg.success{background:rgba(32,227,210,.15);border:1px solid var(--turq);color:var(--turq);display:block}
+
+.winner-banner{max-width:700px;margin:0 auto 60px;padding:36px 32px;
+  background:linear-gradient(135deg,rgba(212,175,55,.15),rgba(32,227,210,.1));
+  border:2px solid var(--gold);border-radius:24px;text-align:center;
+  box-shadow:0 0 60px rgba(212,175,55,.3);
+  animation:fadeInUp .8s ease both,glow 2.5s ease-in-out infinite;display:none}
+@keyframes glow{0%,100%{box-shadow:0 0 40px rgba(212,175,55,.3)}50%{box-shadow:0 0 70px rgba(212,175,55,.6)}}
+.winner-banner.show{display:block}
+.winner-banner .trophy{font-size:4rem;margin-bottom:12px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.winner-banner .label{color:var(--dim);font-size:.95rem;letter-spacing:2px}
+.winner-banner .name{font-family:'Playfair Display',serif;font-size:2.2rem;
+  font-weight:900;color:var(--gold-light);margin:8px 0}
+.winner-banner .prize{color:var(--turq);font-weight:700;font-size:1.1rem}
+
+footer{padding:40px 20px;text-align:center;border-top:1px solid var(--border);
+  background:rgba(7,19,24,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+footer .logo{margin-bottom:16px}
+footer .socials{display:flex;gap:16px;justify-content:center;margin-bottom:18px}
+footer .socials a{width:44px;height:44px;border-radius:50%;background:var(--glass);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  text-decoration:none;font-size:1.2rem;transition:.3s}
+footer .socials a:hover{background:var(--gold-grad);border-color:var(--gold);
+  transform:translateY(-3px);color:#071318}
+footer .copy{color:var(--dim);font-size:.85rem}
+
+.float-wa{position:fixed;bottom:24px;left:24px;z-index:99;width:60px;height:60px;
+  border-radius:50%;background:#25D366;display:flex;align-items:center;
+  justify-content:center;font-size:1.8rem;text-decoration:none;
+  box-shadow:0 8px 30px rgba(37,211,102,.5);
+  animation:float 3s ease-in-out infinite;transition:.3s}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(37,211,102,.7)}
+
+.confetti{position:fixed;top:-10px;width:10px;height:10px;z-index:9999;
+  animation:fall 3s linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+.privacy{font-size:.8rem;color:var(--dim);text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <div class="logo">Fayrouza Scarves</div>
+  <div class="nav-links">
+    <a href="#prizes">الجوائز</a>
+    <a href="#how">كيف تشارك</a>
+    <a href="#register" class="nav-cta btn btn-primary" style="padding:10px 22px;font-size:.9rem">سجّل الآن</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="badge"><span class="dot"></span> سحب محدود — 200 اسم فقط</div>
+  <h1>اربح جوائز فخمة<br>مع Fayrouza Scarves</h1>
+  <p class="sub">فرصة ذهبية تربح كاميرا Canon EOS 2000D أو قسيمة شرائية بقيمة $100 — سحب شفاف مباشر عند اكتمال العدد.</p>
+  <div class="hero-cta">
+    <a href="#register" class="btn btn-primary">🎟️ سجّل اسمك الآن</a>
+    <a href="https://wa.me/96181439656" target="_blank" class="btn btn-ghost">📞 تواصل معنا</a>
+  </div>
+  <div class="counter-card">
+    <div class="label">الأسماء المؤكدة</div>
+    <div class="num"><span id="countNum">0</span><small> / <span id="maxNum">200</span></small></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+</section>
+
+<section style="padding:0 20px" id="winnerSection">
+  <div class="winner-banner" id="winnerBanner">
+    <div class="trophy">🏆</div>
+    <div class="label">الفائز بالسحب</div>
+    <div class="name" id="winnerName">—</div>
+    <div class="prize" id="winnerPrize">—</div>
+  </div>
+</section>
+
+<section id="prizes">
+  <h2 class="section-title reveal">الجوائز</h2>
+  <p class="section-sub reveal">جوائز مميزة بانتظار الفائزين</p>
+  <div class="prizes-grid">
+    <div class="prize-card reveal" style="transition-delay:.1s">
+      <div class="prize-rank">1</div>
+      <span class="prize-icon">📸</span>
+      <h3>Canon EOS 2000D</h3>
+      <p>كاميرا DSLR احترافية بعدسة 18-55mm — جاهزة للتصوير الاحترافي.</p>
+    </div>
+    <div class="prize-card reveal" style="transition-delay:.2s">
+      <div class="prize-rank">2</div>
+      <span class="prize-icon">💵</span>
+      <h3>قسيمة $100</h3>
+      <p>قسيمة شرائية بقيمة $100 — أو استفد منها: $50 كاش + $50 مشتريات من المحل.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <h2 class="section-title reveal">كيف تشارك؟</h2>
+  <p class="section-sub reveal">طريقتان للدخول بالسحب</p>
+  <div class="steps">
+    <div class="step reveal" style="transition-delay:.1s">
+      <div class="step-num">1</div>
+      <h4>الاشتراك المباشر</h4>
+      <p>ادفع $3 فقط وسجّل اسمك بالقرعة مباشرة.</p>
+      <span class="price">$3 فقط</span>
+    </div>
+    <div class="step reveal" style="transition-delay:.2s">
+      <div class="step-num">2</div>
+      <h4>التسوّق</h4>
+      <p>اشتري بـ $25 أو أكثر من تشكيلتنا (إشاربات، مناديل، حجابات، زندود، أمطاط، شالات شتوي).</p>
+      <span class="price">$25+</span>
+    </div>
+    <div class="step reveal" style="transition-delay:.3s">
+      <div class="step-num">3</div>
+      <h4>تأكيد الدفع</h4>
+      <p>بعد التسجيل، أكّد الدفع عبر الواتساب أو بالمحل — وبينزل اسمك تلقائياً بالقرعة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="form-section" id="register">
+  <div class="form-wrap">
+    <h2>سجّل اسمك بالسحب</h2>
+    <p class="hint">الأولوية للي بيثبّت اسمه قبل اكتمال الـ 200 مقعد</p>
+    <div class="msg" id="formMsg"></div>
+    <form id="regForm" novalidate>
+      <div class="field">
+        <label>الاسم الكامل <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="مثال: علي محمد" required minlength="2" maxlength="100">
+      </div>
+      <div class="field">
+        <label>رقم الواتساب <span class="req">*</span></label>
+        <input type="tel" id="whatsapp" placeholder="مثال: +96170123456" required>
+      </div>
+      <div class="field">
+        <label>المدينة / المنطقة</label>
+        <input type="text" id="city" placeholder="مثال: بيروت" maxlength="50">
+      </div>
+      <div class="field">
+        <label>نوع الدخول <span class="req">*</span></label>
+        <div class="radio-group" id="entryTypeGroup">
+          <label class="radio-opt" data-value="direct">
+            <input type="radio" name="entryType" value="direct">
+            <div class="title">💳 اشتراك مباشر</div>
+            <div class="desc">$3</div>
+          </label>
+          <label class="radio-opt" data-value="purchase">
+            <input type="radio" name="entryType" value="purchase">
+            <div class="title">🛍️ تسوّق</div>
+            <div class="desc">$25 أو أكثر</div>
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label>طريقة الدفع <span class="req">*</span></label>
+        <select id="paymentMethod" required>
+          <option value="">— اختر —</option>
+          <option value="cash">كاش بالمحل</option>
+          <option value="whish">Whish</option>
+          <option value="omt">OMT</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>صورة الإيصال (اختياري)</label>
+        <label class="file-input" id="fileLabel">
+          📎 اضغط لرفع صورة الإيصال
+          <input type="file" id="receipt" accept="image/*">
+        </label>
+      </div>
+      <div class="field">
+        <label>ملاحظة (اختياري)</label>
+        <textarea id="note" rows="2" maxlength="300" placeholder="أي تفاصيل إضافية..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">🎟️ سجّل اسمي بالسحب</button>
+      <p class="privacy">بالتسجيل أنت توافق على شروط السحب. بياناتك محفوظة ولن تُشارك مع أي طرف ثالث.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Fayrouza Scarves</div>
+  <div class="socials">
+    <a href="https://instagram.com/fayrouza.scarves" target="_blank" title="Instagram">📷</a>
+    <a href="https://wa.me/96181439656" target="_blank" title="WhatsApp">💬</a>
+  </div>
+  <div class="copy">© <span id="year"></span> Fayrouza Scarves — جميع الحقوق محفوظة</div>
+</footer>
+
+<a href="https://wa.me/96181439656" target="_blank" class="float-wa" title="تواصل عبر واتساب">💬</a>
+
+<script type="module">
+import { firebaseConfig, CONTACT } from './firebase-config.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, doc, onSnapshot, collection, runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const settingsRef = doc(db, 'settings', 'global');
+const countNum = document.getElementById('countNum');
+const maxNum = document.getElementById('maxNum');
+const progressFill = document.getElementById('progressFill');
+let lastCount = 0;
+
+function animateCount(el, target){
+  const start = lastCount;
+  const dur = 1200;
+  const t0 = performance.now();
+  function tick(now){
+    const p = Math.min((now - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(start + (target - start) * eased);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  lastCount = target;
+}
+
+onSnapshot(settingsRef, (snap) => {
+  const data = snap.exists() ? snap.data() : {};
+  const max = data.maxSlots || 200;
+  const count = data.confirmedCount || 0;
+  maxNum.textContent = max;
+  animateCount(countNum, count);
+  progressFill.style.width = Math.min(100, (count / max) * 100) + '%';
+
+  if (data.drawCompleted && data.winnerName) {
+    const banner = document.getElementById('winnerBanner');
+    document.getElementById('winnerName').textContent = data.winnerName;
+    document.getElementById('winnerPrize').textContent = data.winnerPrize || '';
+    banner.classList.add('show');
+  }
+}, (err) => console.warn('settings snapshot:', err));
+
+const radioGroup = document.getElementById('entryTypeGroup');
+radioGroup.addEventListener('click', (e) => {
+  const opt = e.target.closest('.radio-opt');
+  if (!opt) return;
+  radioGroup.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+  opt.classList.add('selected');
+  opt.querySelector('input').checked = true;
+});
+
+const receiptInput = document.getElementById('receipt');
+const fileLabel = document.getElementById('fileLabel');
+receiptInput.addEventListener('change', () => {
+  if (receiptInput.files[0]) {
+    fileLabel.textContent = '✅ ' + receiptInput.files[0].name;
+  }
+});
+
+function fileToCompressedBase64(file, maxSize = 600, quality = 0.7){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('read_failed'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('img_failed'));
+      img.onload = () => {
+        let { width, height } = img;
+        const scale = Math.min(1, maxSize / Math.max(width, height));
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+const form = document.getElementById('regForm');
+const formMsg = document.getElementById('formMsg');
+const submitBtn = document.getElementById('submitBtn');
+
+function showMsg(text, type){
+  formMsg.textContent = text;
+  formMsg.className = 'msg ' + type;
+}
+function hideMsg(){ formMsg.className = 'msg'; formMsg.textContent = ''; }
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  hideMsg();
+
+  const fullName = document.getElementById('fullName').value.trim();
+  const whatsappRaw = document.getElementById('whatsapp').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const paymentMethod = document.getElementById('paymentMethod').value;
+  const note = document.getElementById('note').value.trim();
+  const entryTypeEl = document.querySelector('input[name="entryType"]:checked');
+  const entryType = entryTypeEl ? entryTypeEl.value : '';
+
+  if (fullName.length < 2) return showMsg('⚠️ الرجاء إدخال الاسم الكامل', 'error');
+  const phoneClean = whatsappRaw.replace(/[^0-9]/g, '');
+  if (phoneClean.length < 8 || phoneClean.length > 15)
+    return showMsg('⚠️ الرجاء إدخال رقم واتساب صحيح', 'error');
+  if (!entryType) return showMsg('⚠️ الرجاء اختيار نوع الدخول', 'error');
+  if (!paymentMethod) return showMsg('⚠️ الرجاء اختيار طريقة الدفع', 'error');
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ جاري التسجيل...';
+
+  try {
+    let receiptBase64 = null;
+    const file = receiptInput.files[0];
+    if (file) {
+      if (file.size > 8 * 1024 * 1024) throw new Error('file_too_large');
+      receiptBase64 = await fileToCompressedBase64(file, 600, 0.7);
+      if (receiptBase64.length > 750000) throw new Error('file_too_large');
+    }
+
+    const phoneRef = doc(db, 'phoneIndex', phoneClean);
+    const entryRef = doc(collection(db, 'entries'));
+    const amount = entryType === 'direct' ? 3 : 25;
+
+    await runTransaction(db, async (tx) => {
+      const existing = await tx.get(phoneRef);
+      if (existing.exists()) throw new Error('duplicate');
+      tx.set(phoneRef, { createdAt: serverTimestamp() });
+      tx.set(entryRef, {
+        fullName, whatsapp: phoneClean, city,
+        entryType, paymentMethod, amount, note,
+        receiptBase64: receiptBase64 || null,
+        status: 'pending',
+        createdAt: serverTimestamp(),
+        confirmedAt: null,
+        adminNote: ''
+      });
+    });
+
+    form.reset();
+    radioGroup.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+    fileLabel.textContent = '📎 اضغط لرفع صورة الإيصال';
+    showMsg('✅ تم تسجيل اسمك بنجاح! رح نتواصل معك عبر واتساب لتأكيد الدفع.', 'success');
+    fireConfetti();
+
+    const msg = encodeURIComponent(
+      `مرحبا Fayrouza Scarves 👋\nسجّلت اسمي بالسحب:\nالاسم: ${fullName}\nواتساب: ${phoneClean}\nنوع الدخول: ${entryType === 'direct' ? 'اشتراك مباشر $3' : 'تسوّق $25+'}\nطريقة الدفع: ${paymentMethod}`
+    );
+    setTimeout(() => window.open(`https://wa.me/${CONTACT.whatsapp}?text=${msg}`, '_blank'), 1200);
+
+  } catch (err) {
+    console.error(err);
+    if (err.message === 'duplicate') {
+      showMsg('⚠️ هذا الرقم مسجّل مسبقاً بالسحب. كل رقم يُسمح له بمشاركة واحدة.', 'error');
+    } else if (err.message === 'file_too_large') {
+      showMsg('⚠️ صورة الإيصال كبيرة. جرّب صورة أصغر أو بدون صورة.', 'error');
+    } else {
+      showMsg('❌ صار خطأ أثناء التسجيل. حاول مرة أخرى أو تواصل معنا عبر واتساب.', 'error');
+    }
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = '🎟️ سجّل اسمي بالسحب';
+  }
+});
+
+function fireConfetti(){
+  const colors = ['#D4AF37','#F4D03F','#20E3D2','#0E9E93','#F8F5EE'];
+  for (let i = 0; i < 60; i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDelay = (Math.random() * 0.5) + 's';
+    c.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
