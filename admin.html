@@ -10,7 +10,7 @@
   --gold:#D4AF37; --gold-light:#F4D03F;
   --gold-grad:linear-gradient(135deg,#F4D03F,#D4AF37,#B8860B);
   --turq:#20E3D2; --turq-dark:#0E9E93;
-  --bg:#071318; --bg2:#0a1a22; --bg3:#0f2630;
+  --bg:#071318; --bg2:#0a1a22;
   --text:#F8F5EE; --dim:#B8C5CC;
   --glass:rgba(255,255,255,.05); --border:rgba(212,175,55,.25);
   --danger:#dc3545; --success:#20c997; --warning:#ffc107;
@@ -21,35 +21,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;
   background:radial-gradient(circle at 20% 20%,rgba(212,175,55,.08),transparent 50%),
              radial-gradient(circle at 80% 80%,rgba(32,227,210,.08),transparent 50%),#071318}
 
-.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{width:100%;max-width:420px;padding:44px 36px;background:var(--glass);
-  border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.login-box h1{font-family:'Playfair Display',serif;font-size:1.8rem;text-align:center;
-  margin-bottom:8px;background:var(--gold-grad);-webkit-background-clip:text;
-  background-clip:text;-webkit-text-fill-color:transparent}
-.login-box p{text-align:center;color:var(--dim);margin-bottom:28px;font-size:.9rem}
-.login-box input{width:100%;padding:14px 18px;margin-bottom:14px;background:rgba(255,255,255,.04);
-  border:1px solid var(--border);border-radius:12px;color:var(--text);
-  font-family:inherit;font-size:1rem;transition:.3s}
-.login-box input:focus{outline:none;border-color:var(--gold);
-  box-shadow:0 0 0 4px rgba(212,175,55,.15)}
-.login-box button{width:100%;padding:14px;border:none;border-radius:12px;
-  background:var(--gold-grad);color:#071318;font-family:inherit;font-weight:900;
-  font-size:1rem;cursor:pointer;transition:.3s;margin-top:6px}
-.login-box button:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,.4)}
-.login-box button:disabled{opacity:.6;cursor:not-allowed}
-.login-msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:.9rem;
-  display:none;background:rgba(220,53,69,.15);border:1px solid rgba(220,53,69,.5);color:#ff8a95}
-.login-msg.show{display:block}
-
-.dashboard{display:none;padding:24px;max-width:1400px;margin:0 auto}
-.dashboard.active{display:block}
+.dashboard{padding:24px;max-width:1400px;margin:0 auto}
 .topbar{display:flex;justify-content:space-between;align-items:center;
   padding:16px 24px;background:var(--glass);border:1px solid var(--border);
-  border-radius:16px;margin-bottom:24px;backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px)}
+  border-radius:16px;margin-bottom:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .topbar h1{font-family:'Playfair Display',serif;font-size:1.4rem;
   background:var(--gold-grad);-webkit-background-clip:text;
   background-clip:text;-webkit-text-fill-color:transparent}
@@ -65,11 +40,9 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;
 .btn-danger:hover{background:rgba(220,53,69,.25)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
 
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:16px;margin-bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
 .stat{padding:24px;background:var(--glass);border:1px solid var(--border);
-  border-radius:16px;backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);transition:.3s}
+  border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.3s}
 .stat:hover{transform:translateY(-4px);border-color:var(--gold)}
 .stat .label{font-size:.85rem;color:var(--dim);margin-bottom:8px}
 .stat .value{font-size:2.2rem;font-weight:900;
@@ -85,8 +58,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;
   -webkit-background-clip:text;background-clip:text}
 
 .panel{padding:24px;background:var(--glass);border:1px solid var(--border);
-  border-radius:16px;backdrop-filter:blur(10px);
-  -webkit-backdrop-filter:blur(10px);margin-bottom:24px}
+  border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:24px}
 .panel h2{font-size:1.1rem;margin-bottom:16px;color:var(--gold-light)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;
   margin-bottom:16px;flex-wrap:wrap;gap:12px}
@@ -97,8 +69,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;
   border-radius:50px;color:var(--dim);cursor:pointer;font-family:inherit;
   font-size:.85rem;font-weight:500;transition:.3s}
 .filter:hover{border-color:var(--turq);color:var(--turq)}
-.filter.active{background:var(--gold-grad);color:#071318;border-color:var(--gold);
-  font-weight:700}
+.filter.active{background:var(--gold-grad);color:#071318;border-color:var(--gold);font-weight:700}
 
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -146,23 +117,11 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </head>
 <body>
 
-<div class="login-screen" id="loginScreen">
-  <div class="login-box">
-    <h1>لوحة الإدارة</h1>
-    <p>Fayrouza Scarves — سحب 200 اسم</p>
-    <div class="login-msg" id="loginMsg"></div>
-    <input type="email" id="email" placeholder="البريد الإلكتروني" autocomplete="username">
-    <input type="password" id="password" placeholder="كلمة المرور" autocomplete="current-password">
-    <button id="loginBtn">دخول</button>
-  </div>
-</div>
-
-<div class="dashboard" id="dashboard">
+<div class="dashboard active" id="dashboard">
   <div class="topbar">
     <h1>🎯 لوحة الإدارة</h1>
     <div class="actions">
       <button class="btn btn-ghost" id="exportBtn">📥 تصدير CSV</button>
-      <button class="btn btn-danger" id="logoutBtn">🚪 خروج</button>
     </div>
   </div>
 
@@ -226,47 +185,23 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </div>
 
 <script type="module">
-import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, collection, doc, onSnapshot, updateDoc,
   serverTimestamp, runTransaction, query, orderBy
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import {
-  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD0_AiKiHLXc7Cxlp9N1tvG6WbnsaSZdww",
+  authDomain: "fayrouza-scarves.firebaseapp.com",
+  projectId: "fayrouza-scarves",
+  storageBucket: "fayrouza-scarves.firebasestorage.app",
+  messagingSenderId: "326729856862",
+  appId: "1:326729856862:web:0c40b418de68329ff2c1cf"
+};
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const auth = getAuth(app);
-
-const loginScreen = document.getElementById('loginScreen');
-const dashboard = document.getElementById('dashboard');
-const loginMsg = document.getElementById('loginMsg');
-
-document.getElementById('loginBtn').addEventListener('click', async () => {
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  loginMsg.classList.remove('show');
-  if (!email || !password) {
-    loginMsg.textContent = '⚠️ أدخل البريد وكلمة المرور';
-    loginMsg.classList.add('show');
-    return;
-  }
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (err) {
-    loginMsg.textContent = '❌ بريد أو كلمة مرور غير صحيحة';
-    loginMsg.classList.add('show');
-  }
-});
-
-document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
-
-// إلغاء قفل الإدارة مؤقتاً — تفتح مباشرة
-loginScreen.style.display = 'none';
-dashboard.classList.add('active');
-initDashboard();
 
 let allEntries = [];
 let currentFilter = 'all';
@@ -542,6 +477,9 @@ function fireConfetti(){
     setTimeout(() => c.remove(), 4500);
   }
 }
+
+/* تشغيل اللوحة مباشرة */
+initDashboard();
 </script>
 </body>
 </html>
