@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإدارة — Fayrouza Scarves</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#D4AF37; --gold-light:#F4D03F;
+  --gold-grad:linear-gradient(135deg,#F4D03F,#D4AF37,#B8860B);
+  --turq:#20E3D2; --turq-dark:#0E9E93;
+  --bg:#071318; --bg2:#0a1a22; --bg3:#0f2630;
+  --text:#F8F5EE; --dim:#B8C5CC;
+  --glass:rgba(255,255,255,.05); --border:rgba(212,175,55,.25);
+  --danger:#dc3545; --success:#20c997; --warning:#ffc107;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(circle at 20% 20%,rgba(212,175,55,.08),transparent 50%),
+             radial-gradient(circle at 80% 80%,rgba(32,227,210,.08),transparent 50%),#071318}
+
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:420px;padding:44px 36px;background:var(--glass);
+  border:1px solid var(--border);border-radius:24px;backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.login-box h1{font-family:'Playfair Display',serif;font-size:1.8rem;text-align:center;
+  margin-bottom:8px;background:var(--gold-grad);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent}
+.login-box p{text-align:center;color:var(--dim);margin-bottom:28px;font-size:.9rem}
+.login-box input{width:100%;padding:14px 18px;margin-bottom:14px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:12px;color:var(--text);
+  font-family:inherit;font-size:1rem;transition:.3s}
+.login-box input:focus{outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(212,175,55,.15)}
+.login-box button{width:100%;padding:14px;border:none;border-radius:12px;
+  background:var(--gold-grad);color:#071318;font-family:inherit;font-weight:900;
+  font-size:1rem;cursor:pointer;transition:.3s;margin-top:6px}
+.login-box button:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,175,55,.4)}
+.login-box button:disabled{opacity:.6;cursor:not-allowed}
+.login-msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:.9rem;
+  display:none;background:rgba(220,53,69,.15);border:1px solid rgba(220,53,69,.5);color:#ff8a95}
+.login-msg.show{display:block}
+
+.dashboard{display:none;padding:24px;max-width:1400px;margin:0 auto}
+.dashboard.active{display:block}
+.topbar{display:flex;justify-content:space-between;align-items:center;
+  padding:16px 24px;background:var(--glass);border:1px solid var(--border);
+  border-radius:16px;margin-bottom:24px;backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px)}
+.topbar h1{font-family:'Playfair Display',serif;font-size:1.4rem;
+  background:var(--gold-grad);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent}
+.topbar .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{padding:10px 20px;border:none;border-radius:10px;font-family:inherit;
+  font-weight:700;font-size:.9rem;cursor:pointer;transition:.3s;
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-gold{background:var(--gold-grad);color:#071318}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.4)}
+.btn-ghost{background:var(--glass);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--turq);color:var(--turq)}
+.btn-danger{background:rgba(220,53,69,.15);color:#ff8a95;border:1px solid rgba(220,53,69,.5)}
+.btn-danger:hover{background:rgba(220,53,69,.25)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;margin-bottom:24px}
+.stat{padding:24px;background:var(--glass);border:1px solid var(--border);
+  border-radius:16px;backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:var(--gold)}
+.stat .label{font-size:.85rem;color:var(--dim);margin-bottom:8px}
+.stat .value{font-size:2.2rem;font-weight:900;
+  background:var(--gold-grad);-webkit-background-clip:text;
+  background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat.turq .value{background:linear-gradient(135deg,#20E3D2,#0E9E93);
+  -webkit-background-clip:text;background-clip:text}
+.stat.success .value{background:linear-gradient(135deg,#20c997,#0d9488);
+  -webkit-background-clip:text;background-clip:text}
+.stat.warning .value{background:linear-gradient(135deg,#ffc107,#f59e0b);
+  -webkit-background-clip:text;background-clip:text}
+.stat.danger .value{background:linear-gradient(135deg,#dc3545,#b91c1c);
+  -webkit-background-clip:text;background-clip:text}
+
+.panel{padding:24px;background:var(--glass);border:1px solid var(--border);
+  border-radius:16px;backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);margin-bottom:24px}
+.panel h2{font-size:1.1rem;margin-bottom:16px;color:var(--gold-light)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;flex-wrap:wrap;gap:12px}
+.panel-head h2{margin:0}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{padding:8px 16px;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:50px;color:var(--dim);cursor:pointer;font-family:inherit;
+  font-size:.85rem;font-weight:500;transition:.3s}
+.filter:hover{border-color:var(--turq);color:var(--turq)}
+.filter.active{background:var(--gold-grad);color:#071318;border-color:var(--gold);
+  font-weight:700}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:right;padding:12px 10px;color:var(--dim);font-weight:500;
+  border-bottom:1px solid var(--border);font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+.tag{padding:4px 10px;border-radius:50px;font-size:.75rem;font-weight:700;
+  display:inline-block;white-space:nowrap}
+.tag.pending{background:rgba(255,193,7,.15);color:#ffc107;border:1px solid rgba(255,193,7,.4)}
+.tag.confirmed{background:rgba(32,201,151,.15);color:#20c997;border:1px solid rgba(32,201,151,.4)}
+.tag.rejected{background:rgba(220,53,69,.15);color:#ff8a95;border:1px solid rgba(220,53,69,.4)}
+.tag.direct{background:rgba(32,227,210,.15);color:#20E3D2;border:1px solid rgba(32,227,210,.4)}
+.tag.purchase{background:rgba(212,175,55,.15);color:#F4D03F;border:1px solid rgba(212,175,55,.4)}
+
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.row-actions .btn{padding:6px 12px;font-size:.8rem;border-radius:8px}
+
+.empty{padding:40px;text-align:center;color:var(--dim)}
+.empty .icon{font-size:3rem;margin-bottom:12px;opacity:.5}
+
+.draw-panel{background:linear-gradient(135deg,rgba(212,175,55,.12),rgba(32,227,210,.08));
+  border:2px solid var(--gold)}
+.draw-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:16px;margin-bottom:20px}
+.draw-info div{padding:16px;background:rgba(0,0,0,.2);border-radius:12px}
+.draw-info .label{font-size:.8rem;color:var(--dim)}
+.draw-info .value{font-size:1.4rem;font-weight:900;color:var(--gold-light);margin-top:4px}
+.draw-btn{width:100%;padding:18px;font-size:1.05rem;border-radius:14px}
+.winner-show{padding:24px;background:rgba(32,201,151,.1);border:2px solid var(--success);
+  border-radius:14px;text-align:center;margin-top:16px}
+.winner-show .trophy{font-size:3rem;margin-bottom:8px}
+.winner-show .name{font-size:1.6rem;font-weight:900;color:var(--gold-light)}
+.winner-show .prize{color:var(--turq);margin-top:6px;font-weight:700}
+
+@media(max-width:768px){
+  .dashboard{padding:12px}
+  .topbar{padding:12px 16px;flex-direction:column;gap:12px;align-items:flex-start}
+  .panel{padding:16px}
+  .stat{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h1>لوحة الإدارة</h1>
+    <p>Fayrouza Scarves — سحب 200 اسم</p>
+    <div class="login-msg" id="loginMsg"></div>
+    <input type="email" id="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input type="password" id="password" placeholder="كلمة المرور" autocomplete="current-password">
+    <button id="loginBtn">دخول</button>
+  </div>
+</div>
+
+<div class="dashboard" id="dashboard">
+  <div class="topbar">
+    <h1>🎯 لوحة الإدارة</h1>
+    <div class="actions">
+      <button class="btn btn-ghost" id="exportBtn">📥 تصدير CSV</button>
+      <button class="btn btn-danger" id="logoutBtn">🚪 خروج</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="label">إجمالي التسجيلات</div><div class="value" id="sTotal">0</div></div>
+    <div class="stat warning"><div class="label">قيد المراجعة</div><div class="value" id="sPending">0</div></div>
+    <div class="stat success"><div class="label">مؤكد</div><div class="value" id="sConfirmed">0</div></div>
+    <div class="stat danger"><div class="label">مرفوض</div><div class="value" id="sRejected">0</div></div>
+    <div class="stat turq"><div class="label">المقاعد المتبقية</div><div class="value" id="sRemaining">200</div></div>
+  </div>
+
+  <div class="panel draw-panel">
+    <h2>🏆 إجراء السحب</h2>
+    <div class="draw-info">
+      <div><div class="label">الأسماء المؤكدة</div><div class="value" id="dConfirmed">0</div></div>
+      <div><div class="label">الحد الأقصى</div><div class="value" id="dMax">200</div></div>
+      <div><div class="label">الحالة</div><div class="value" id="dStatus">—</div></div>
+    </div>
+    <button class="btn btn-gold draw-btn" id="drawBtn" disabled>🎲 إجراء السحب العشوائي</button>
+    <div class="winner-show" id="winnerShow" style="display:none">
+      <div class="trophy">🏆</div>
+      <div style="color:var(--dim);font-size:.9rem">الفائز</div>
+      <div class="name" id="wName">—</div>
+      <div class="prize" id="wPrize">—</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>📋 التسجيلات</h2>
+      <div class="filters">
+        <button class="filter active" data-filter="all">الكل</button>
+        <button class="filter" data-filter="pending">قيد المراجعة</button>
+        <button class="filter" data-filter="confirmed">مؤكد</button>
+        <button class="filter" data-filter="rejected">مرفوض</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>واتساب</th>
+            <th>المدينة</th>
+            <th>النوع</th>
+            <th>المبلغ</th>
+            <th>الدفع</th>
+            <th>الحالة</th>
+            <th>التاريخ</th>
+            <th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="entriesBody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="icon">📭</div>
+      <div>لا توجد تسجيلات بعد</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, collection, doc, onSnapshot, updateDoc,
+  serverTimestamp, runTransaction, query, orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const loginScreen = document.getElementById('loginScreen');
+const dashboard = document.getElementById('dashboard');
+const loginMsg = document.getElementById('loginMsg');
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  loginMsg.classList.remove('show');
+  if (!email || !password) {
+    loginMsg.textContent = '⚠️ أدخل البريد وكلمة المرور';
+    loginMsg.classList.add('show');
+    return;
+  }
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch (err) {
+    loginMsg.textContent = '❌ بريد أو كلمة مرور غير صحيحة';
+    loginMsg.classList.add('show');
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => signOut(auth));
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginScreen.style.display = 'none';
+    dashboard.classList.add('active');
+    initDashboard();
+  } else {
+    loginScreen.style.display = 'flex';
+    dashboard.classList.remove('active');
+  }
+});
+
+let allEntries = [];
+let currentFilter = 'all';
+let settingsData = {};
+let unsubEntries = null;
+let unsubSettings = null;
+
+function initDashboard(){
+  if (unsubEntries) unsubEntries();
+  if (unsubSettings) unsubSettings();
+
+  const q = query(collection(db, 'entries'), orderBy('createdAt', 'desc'));
+  unsubEntries = onSnapshot(q, (snap) => {
+    allEntries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderTable();
+    updateStats();
+    updateDrawPanel();
+  }, (err) => console.error('entries:', err));
+
+  unsubSettings = onSnapshot(doc(db, 'settings', 'global'), (snap) => {
+    settingsData = snap.exists() ? snap.data() : { maxSlots: 200, confirmedCount: 0 };
+    updateStats();
+    updateDrawPanel();
+  }, (err) => console.error('settings:', err));
+}
+
+function updateStats(){
+  const total = allEntries.length;
+  const pending = allEntries.filter(e => e.status === 'pending').length;
+  const confirmed = allEntries.filter(e => e.status === 'confirmed').length;
+  const rejected = allEntries.filter(e => e.status === 'rejected').length;
+  const max = settingsData.maxSlots || 200;
+  const remaining = Math.max(0, max - confirmed);
+
+  document.getElementById('sTotal').textContent = total;
+  document.getElementById('sPending').textContent = pending;
+  document.getElementById('sConfirmed').textContent = confirmed;
+  document.getElementById('sRejected').textContent = rejected;
+  document.getElementById('sRemaining').textContent = remaining;
+
+  document.getElementById('dConfirmed').textContent = confirmed;
+  document.getElementById('dMax').textContent = max;
+}
+
+function updateDrawPanel(){
+  const confirmed = allEntries.filter(e => e.status === 'confirmed').length;
+  const max = settingsData.maxSlots || 200;
+  const drawBtn = document.getElementById('drawBtn');
+  const statusEl = document.getElementById('dStatus');
+  const winnerShow = document.getElementById('winnerShow');
+
+  if (settingsData.drawCompleted) {
+    statusEl.textContent = 'تم السحب ✅';
+    drawBtn.disabled = true;
+    drawBtn.textContent = '✅ تم إجراء السحب';
+    winnerShow.style.display = 'block';
+    document.getElementById('wName').textContent = settingsData.winnerName || '—';
+    document.getElementById('wPrize').textContent = settingsData.winnerPrize || '—';
+  } else if (confirmed >= max) {
+    statusEl.textContent = 'جاهز للسحب 🎲';
+    drawBtn.disabled = false;
+    drawBtn.textContent = '🎲 إجراء السحب العشوائي';
+    winnerShow.style.display = 'none';
+  } else {
+    statusEl.textContent = `بانتظار ${max - confirmed} اسم`;
+    drawBtn.disabled = true;
+    drawBtn.textContent = `🎲 إجراء السحب (${confirmed}/${max})`;
+    winnerShow.style.display = 'none';
+  }
+}
+
+function renderTable(){
+  const body = document.getElementById('entriesBody');
+  const empty = document.getElementById('emptyState');
+  const list = currentFilter === 'all'
+    ? allEntries
+    : allEntries.filter(e => e.status === currentFilter);
+
+  if (list.length === 0) {
+    body.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  body.innerHTML = list.map(e => {
+    const dateStr = e.createdAt?.toDate
+      ? e.createdAt.toDate().toLocaleString('ar-LB', { year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })
+      : '—';
+
+    return `
+    <tr>
+      <td><strong>${escapeHtml(e.fullName)}</strong></td>
+      <td dir="ltr">${escapeHtml(e.whatsapp)}</td>
+      <td>${escapeHtml(e.city || '—')}</td>
+      <td><span class="tag ${e.entryType}">${e.entryType === 'direct' ? 'مباشر $3' : 'تسوّق $25+'}</span></td>
+      <td>$${e.amount}</td>
+      <td>${e.paymentMethod === 'cash' ? '💵 كاش' : e.paymentMethod === 'whish' ? '📱 Whish' : '💳 OMT'}</td>
+      <td><span class="tag ${e.status}">${e.status === 'pending' ? 'قيد المراجعة' : e.status === 'confirmed' ? 'مؤكد' : 'مرفوض'}</span></td>
+      <td style="font-size:.8rem;white-space:nowrap">${dateStr}</td>
+      <td>
+        <div class="row-actions">
+          ${e.receiptBase64 ? `<button class="btn btn-ghost" data-action="viewReceipt" data-id="${e.id}">📎 إيصال</button>` : ''}
+          ${e.status === 'pending' ? `
+            <button class="btn btn-gold" data-action="confirm" data-id="${e.id}">✅ تأكيد</button>
+            <button class="btn btn-danger" data-action="reject" data-id="${e.id}">❌ رفض</button>
+          ` : ''}
+          ${e.status === 'confirmed' ? `<span style="color:var(--success);font-size:.8rem">✓ مؤكد</span>` : ''}
+          ${e.status === 'rejected' ? `<span style="color:var(--danger);font-size:.8rem">✗ مرفوض</span>` : ''}
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function escapeHtml(s){
+  if (!s) return '';
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+document.getElementById('entriesBody').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const action = btn.dataset.action;
+
+  if (action === 'confirm') await confirmEntry(id);
+  if (action === 'reject') await rejectEntry(id);
+  if (action === 'viewReceipt') viewReceipt(id);
+});
+
+function viewReceipt(id){
+  const entry = allEntries.find(e => e.id === id);
+  if (!entry || !entry.receiptBase64) return;
+  const w = window.open();
+  w.document.write(`
+    <html><head><title>إيصال — ${escapeHtml(entry.fullName)}</title></head>
+    <body style="margin:0;background:#071318;display:flex;align-items:center;justify-content:center;min-height:100vh">
+      <img src="${entry.receiptBase64}" style="max-width:95%;max-height:95vh;border-radius:12px;box-shadow:0 0 40px rgba(212,175,55,.4)">
+    </body></html>
+  `);
+  w.document.close();
+}
+
+document.querySelectorAll('.filter').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderTable();
+  });
+});
+
+async function confirmEntry(id){
+  try {
+    const entryRef = doc(db, 'entries', id);
+    const settingsRef = doc(db, 'settings', 'global');
+    await runTransaction(db, async (tx) => {
+      const entrySnap = await tx.get(entryRef);
+      if (!entrySnap.exists() || entrySnap.data().status !== 'pending')
+        throw new Error('invalid');
+      const settingsSnap = await tx.get(settingsRef);
+      const current = settingsSnap.exists() ? (settingsSnap.data().confirmedCount || 0) : 0;
+      const max = settingsSnap.exists() ? (settingsSnap.data().maxSlots || 200) : 200;
+      if (current >= max) throw new Error('full');
+      tx.update(entryRef, { status: 'confirmed', confirmedAt: serverTimestamp() });
+      if (settingsSnap.exists()) {
+        tx.update(settingsRef, { confirmedCount: current + 1 });
+      } else {
+        tx.set(settingsRef, { maxSlots: 200, confirmedCount: current + 1, drawCompleted: false });
+      }
+    });
+  } catch (err) {
+    if (err.message === 'full') alert('⚠️ اكتمل العدد الأقصى (200)');
+    else alert('❌ خطأ في التأكيد: ' + err.message);
+  }
+}
+
+async function rejectEntry(id){
+  if (!confirm('هل أنت متأكد من رفض هذا التسجيل؟')) return;
+  try {
+    await updateDoc(doc(db, 'entries', id), {
+      status: 'rejected',
+      adminNote: 'rejected by admin'
+    });
+  } catch (err) {
+    alert('❌ خطأ: ' + err.message);
+  }
+}
+
+document.getElementById('drawBtn').addEventListener('click', async () => {
+  if (!confirm('هل أنت متأكد من إجراء السحب الآن؟ لا يمكن التراجع.')) return;
+  const btn = document.getElementById('drawBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري السحب...';
+
+  try {
+    const confirmed = allEntries.filter(e => e.status === 'confirmed');
+    if (confirmed.length === 0) throw new Error('لا يوجد أسماء مؤكدة');
+
+    const winner = confirmed[Math.floor(Math.random() * confirmed.length)];
+    const prizes = ['Canon EOS 2000D', 'قسيمة شرائية بقيمة $100'];
+    const prize = prizes[Math.floor(Math.random() * prizes.length)];
+
+    const settingsRef = doc(db, 'settings', 'global');
+    await runTransaction(db, async (tx) => {
+      const s = await tx.get(settingsRef);
+      if (s.exists() && s.data().drawCompleted) throw new Error('already_drawn');
+      tx.set(settingsRef, {
+        maxSlots: (s.exists() && s.data().maxSlots) || 200,
+        confirmedCount: (s.exists() && s.data().confirmedCount) || confirmed.length,
+        drawCompleted: true,
+        winnerName: winner.fullName,
+        winnerPrize: prize,
+        winnerEntryId: winner.id,
+        drawDate: serverTimestamp()
+      }, { merge: true });
+      tx.update(doc(db, 'entries', winner.id), {
+        isWinner: true,
+        prizeWon: prize
+      });
+    });
+
+    fireConfetti();
+    alert(`🏆 الفائز: ${winner.fullName}\n🎁 الجائزة: ${prize}`);
+  } catch (err) {
+    alert('❌ خطأ: ' + err.message);
+    btn.disabled = false;
+    btn.textContent = '🎲 إجراء السحب العشوائي';
+  }
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  if (allEntries.length === 0) return alert('لا يوجد بيانات');
+  const headers = ['الاسم','واتساب','المدينة','النوع','المبلغ','طريقة الدفع','الحالة','التاريخ','رابط الإيصال'];
+  const rows = allEntries.map(e => [
+    e.fullName,
+    e.whatsapp,
+    e.city || '',
+    e.entryType === 'direct' ? 'مباشر $3' : 'تسوّق $25+',
+    e.amount,
+    e.paymentMethod,
+    e.status,
+    e.createdAt?.toDate ? e.createdAt.toDate().toISOString() : '',
+    e.receiptBase64 ? 'موجود (Base64)' : ''
+  ]);
+  const csv = '\uFEFF' + [headers, ...rows]
+    .map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(','))
+    .join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `fayrouza-entries-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+function fireConfetti(){
+  const colors = ['#D4AF37','#F4D03F','#20E3D2','#0E9E93','#F8F5EE'];
+  const style = document.createElement('style');
+  style.textContent = '@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}';
+  document.head.appendChild(style);
+  for (let i = 0; i < 80; i++){
+    const c = document.createElement('div');
+    c.style.cssText = `position:fixed;top:-10px;left:${Math.random()*100}%;width:10px;height:10px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:2px;
+      z-index:9999;animation:fall 3s linear forwards;
+      animation-delay:${Math.random()*0.5}s;pointer-events:none`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4500);
+  }
+}
+</script>
+</body>
+</html>
