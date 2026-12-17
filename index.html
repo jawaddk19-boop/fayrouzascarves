@@ -231,6 +231,33 @@ footer .copy{color:var(--dim);font-size:.85rem}
 .reveal.in{opacity:1;transform:translateY(0)}
 
 .privacy{font-size:.8rem;color:var(--dim);text-align:center;margin-top:16px}
+
+/* قسم المشاركة */
+.share-box{
+  max-width:640px;margin:0 auto;padding:32px 28px;background:var(--glass);
+  border:1px solid var(--border);border-radius:24px;text-align:center;
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.share-title{font-size:1.1rem;font-weight:700;color:var(--gold-light);margin-bottom:16px}
+.share-link{
+  padding:14px 18px;background:rgba(32,227,210,.08);border:1.5px dashed var(--turq);
+  border-radius:14px;color:var(--turq);font-family:monospace;font-size:.9rem;
+  margin-bottom:20px;word-break:break-all;
+}
+.share-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.share-btn{
+  padding:12px 24px;border-radius:50px;font-family:inherit;font-weight:700;
+  font-size:.95rem;cursor:pointer;border:none;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:.3s;
+}
+.share-btn.wa{background:#25D366;color:#fff}
+.share-btn.wa:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,.5)}
+.share-btn.copy{background:var(--gold-grad);color:#071318}
+.share-btn.copy:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(212,175,55,.5)}
+.share-btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.share-btn.ig:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(220,39,67,.5)}
+.share-note{font-size:.85rem;color:var(--dim);margin-top:8px}
 </style>
 </head>
 <body>
@@ -243,14 +270,15 @@ footer .copy{color:var(--dim);font-size:.85rem}
   <div class="nav-links">
     <a href="#prizes">الجوائز</a>
     <a href="#how">كيف تشارك</a>
+    <a href="#share">شارك</a>
     <a href="#register" class="nav-cta btn btn-primary" style="padding:10px 22px;font-size:.9rem">سجّل الآن</a>
   </div>
 </nav>
 
 <section class="hero">
   <div class="badge"><span class="dot"></span> سحب محدود — 200 اسم فقط</div>
-  <h1>اربح جوائز قيمه<br>مع Fayrouza Scarves</h1>
-  <p class="sub">فرصة ذهبية تربح كاميرا Canon EOS 2000D و قسيمة شرائية بقيمة $100 — سحب شفاف مباشر عند اكتمال العدد.</p>
+  <h1>اربح جوائز قيمة<br>مع Fayrouza Scarves</h1>
+  <p class="sub">فرصة ذهبية تربح كاميرا Canon EOS 2000D و قسيمة شرائية بقيمة $150 — سحب شفاف مباشر عند اكتمال العدد.</p>
   <div class="hero-cta">
     <a href="#register" class="btn btn-primary">🎟️ سجّل اسمك الآن</a>
     <a href="https://wa.me/96181439656" target="_blank" class="btn btn-ghost">📞 تواصل معنا</a>
@@ -274,7 +302,7 @@ footer .copy{color:var(--dim);font-size:.85rem}
 <section id="prizes">
   <h2 class="section-title reveal">الجوائز</h2>
   <p class="section-sub reveal">جوائز مميزة بانتظار الفائزين</p>
- <div class="prizes-grid">
+  <div class="prizes-grid">
     <div class="prize-card reveal" style="transition-delay:.1s">
       <div class="prize-rank">1</div>
       <span class="prize-icon">📸</span>
@@ -317,6 +345,27 @@ footer .copy{color:var(--dim);font-size:.85rem}
       <h4>تأكيد الدفع</h4>
       <p>بعد التسجيل، أكّد الدفع عبر الواتساب أو بالمحل — وبينزل اسمك تلقائياً بالقرعة.</p>
     </div>
+  </div>
+</section>
+
+<section id="share">
+  <h2 class="section-title reveal">شارك السحب مع أصدقائك</h2>
+  <p class="section-sub reveal">كل ما زاد العدد، السحب يصير أقرب! 🎉</p>
+  <div class="share-box reveal">
+    <div class="share-title">📤 انسخ الرابط أو ابعته مباشرة</div>
+    <div class="share-link" id="shareLink" dir="ltr">https://jawaddk19-boop.github.io/fayrouzascarves/</div>
+    <div class="share-buttons">
+      <a class="share-btn wa" id="shareWa" target="_blank">
+        💬 شارك عبر واتساب
+      </a>
+      <button class="share-btn copy" id="copyLink">
+        📋 انسخ الرابط
+      </button>
+      <a class="share-btn ig" href="https://instagram.com/fayrouza.scarves" target="_blank">
+        📷 تابعنا على إنستغرام
+      </a>
+    </div>
+    <div class="share-note">💡 شارك مع أصدقائك وعائلتك — كل مشاركة تقرّبك من الجوائز!</div>
   </div>
 </section>
 
@@ -401,7 +450,7 @@ footer .copy{color:var(--dim);font-size:.85rem}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, doc, onSnapshot, collection, runTransaction,
-  serverTimestamp, getDocs
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -462,6 +511,24 @@ onSnapshot(settingsRef, (snap) => {
     document.getElementById('winnerBanner').classList.add('show');
   }
 }, (err) => console.warn('settings snapshot:', err));
+
+/* زر المشاركة */
+const shareUrl = window.location.origin + window.location.pathname;
+document.getElementById('shareLink').textContent = shareUrl;
+const shareText = `🎉 سحب مميز مع Fayrouza Scarves!\nاربح كاميرا Canon EOS 2000D أو قسيمة $150 💵\nسجّل اسمك مجاناً (200 اسم فقط):\n${shareUrl}`;
+document.getElementById('shareWa').href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+document.getElementById('copyLink').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    const btn = document.getElementById('copyLink');
+    const original = btn.innerHTML;
+    btn.innerHTML = '✅ تم النسخ!';
+    setTimeout(() => btn.innerHTML = original, 2000);
+  } catch(e){
+    alert('انسخ الرابط يدوياً: ' + shareUrl);
+  }
+});
 
 const radioGroup = document.getElementById('entryTypeGroup');
 radioGroup.addEventListener('click', (e) => {
